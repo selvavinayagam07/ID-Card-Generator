@@ -1,0 +1,487 @@
+/* --- Root Variables & Base Styles --- */
+:root {
+    --primary-blue: #0A3D62; /* Adjusted for realism based on "dark blue" */
+    --secondary-blue: #3E8DC1; /* For roll number link */
+    --ribbon-start: #D51768; /* Purple-pink gradient start */
+    --ribbon-end: #8C1C92; /* Purple-pink gradient end */
+    --student-info-purple: #4B0082; /* Name font color */
+    --course-orange: #FF6700; /* Course font color */
+    --footer-green: #008000; /* Anti-ragging link color */
+    --dark-text: #333333;
+    --medium-text: #555555;
+    --light-text: #666666;
+    --bg-medium: #f0f2f5;
+    --card-border: #cccccc;
+    --input-border: #dddddd;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-medium);
+    color: var(--dark-text);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h2 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--primary-blue);
+    margin-top: 0;
+}
+
+a {
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- Main Container --- */
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    width: 100%;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+}
+
+.input-form-section, .id-card-preview-section {
+    flex: 1;
+    min-width: 320px;
+}
+
+/* --- Input Form Styles --- */
+.form-header h2 {
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+}
+.form-header p {
+    color: var(--medium-text);
+    margin-bottom: 25px;
+}
+.form-group {
+    margin-bottom: 18px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-text);
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 5px rgba(0, 86, 179, 0.2);
+}
+#generate-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+#generate-btn:hover {
+    background-color: #004085;
+}
+
+/* --- ID Card Preview Section --- */
+.id-card-preview-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.id-card {
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    padding: 15px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Roboto', sans-serif;
+    color: var(--dark-text);
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.card-college-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+.card-header-text {
+    flex-grow: 1;
+    min-width: 150px;
+    text-align: left;
+}
+.card-college-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.7em; /* Increased size for emphasis */
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin: 0;
+    line-height: 1.2;
+}
+.card-college-subtext {
+    font-size: 0.6em;
+    color: var(--medium-text);
+    margin: 2px 0;
+    line-height: 1.3;
+}
+.card-iso-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    justify-content: right;
+}
+.identity-ribbon {
+    background-image: linear-gradient(to right, #B83179, #3E3560);
+    color: white;
+    font-size: 0.9em;
+    font-weight: 600;
+    text-align: center;
+    padding: 5px 0;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+    border-radius: 3px;
+}
+.card-main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+.card-dob-blood {
+    flex-basis: 30%;
+    text-align: center;
+    padding-top: 10px;
+}
+.card-dob-blood .label {
+    font-size: 0.75em;
+    color: var(--medium-text);
+    margin: 0;
+    font-weight: 600;
+}
+.card-dob-blood .value {
+    font-size: 0.95em;
+    color: #3E3560;
+    font-weight: 700;
+    margin-top: 2px;
+}
+.blood-group-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    color: var(--student-info-purple);
+}
+.blood-icon {
+    width: 18px;
+    height: 22px;
+    background-color: #D40101; /* Corrected to the specific red */
+    border-radius: 50% 50% 50% 0; /* Corrected shape */
+    transform: rotate(137deg); /* Corrected rotation for a natural drop shape */
+    margin-right: 6px;
+    position: relative;
+    top: -4px;
+}
+.blood-group-display span:last-child {
+    font-size: 1.0em;
+    font-weight: 700;
+    color: #D40101;
+}
+.card-photo-container {
+    width: 130px;
+    height: 160px;
+    border: 1px solid var(--card-border);
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.student-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.card-barcode-section {
+    flex-basis: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+}
+.barcode-area {
+    width: 60px;
+    height: 50px;
+    background: transparent;
+    margin-bottom: 5px;
+    transform: rotate(90deg);
+    transform-origin: center;
+}
+.barcode-roll-number {
+    font-family: 'Consolas', monospace;
+    font-size: 0.8em;
+    color: var(--dark-text);
+    transform: rotate(90deg);
+    transform-origin: center;
+    white-space: nowrap;
+    position: relative;
+    left: 25px;
+    font-weight: 600;
+}
+.card-student-details {
+    text-align: center;
+    margin-bottom: 15px;
+}
+.student-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #3E3560;
+    margin: 0;
+    line-height: 1.2;
+}
+.student-course {
+    font-size: 1.05em;
+    color: #96684D;
+    margin: 5px 0 2px 0;
+    font-weight: bold;
+}
+.student-roll-no {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #02639E;
+    margin: 2px 0 0 0;
+}
+.card-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.card-address-section {
+    flex-basis: 60%;
+    display: flex;
+    text-size-adjust: 10px;
+    align-items: center;
+    gap: 30px;
+}
+.card-address-section p {
+    font-size: 0.75em;
+    color: var(--light-text);
+    line-height: 1.3;
+    margin: 0;
+}
+.college-building-photo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.card-campus-photo {
+    flex-basis: 20%;
+}
+.campus-photo-thumbnail {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+    margin-top: 15px;
+    font-size: 0.75em;
+    color: var(--light-text);
+}
+.footer-links {
+    flex-grow: 1;
+    text-align: left;
+    padding-right: 10px;
+    line-height: 1.3;
+}
+.footer-links a {
+    color: #15892A;
+}
+.footer-links a:not([href*="antiragging"]) {
+    color: #02639E;
+}
+.principal-signature-section {
+    text-align: center;
+    flex-shrink: 0;
+    padding-left: 10px;
+}
+.principal-signature {
+    width: 100px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 5px auto;
+}
+.principal-signature-section p {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--dark-text);
+    margin: 0;
+}
+.download-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+.download-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95em;
+    cursor: pointer;
+    background-color: var(--primary-blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s;
+}
+.download-buttons button:hover {
+    background-color: #004085;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .main-container {
+        flex-direction: column;
+        padding: 20px;
+        gap: 30px;
+    }
+    .id-card {
+        max-width: 350px;
+        padding: 10px;
+    }
+    .card-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+    .card-college-logo {
+        margin: 0 0 10px 0;
+    }
+    .card-header-text {
+        min-width: unset;
+        width: 100%;
+        text-align: center;
+    }
+    .card-main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card-dob-blood, .card-barcode-section {
+        flex-basis: auto;
+        width: 100%;
+    }
+    .barcode-area, .barcode-roll-number {
+        transform: none;
+        left: 0;
+    }
+    .card-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-links {
+        padding-right: 0;
+        margin-bottom: 15px;
+    }
+}
+@media (max-width: 576px) {
+    .main-container {
+        padding: 15px;
+    }
+    .id-card {
+        max-width: 300px;
+    }
+    .card-college-name {
+        font-size: 0.9em;
+    }
+    .card-college-subtext {
+        font-size: 0.6em;
+    }
+    .card-iso-logo {
+        width: 35px;
+        height: 35px;
+    }
+    .identity-ribbon {
+        font-size: 0.8em;
+    }
+    .card-photo-container {
+        width: 100px;
+        height: 120px;
+    }
+    .barcode-area {
+        width: 50px;
+        height: 40px;
+    }
+    .barcode-roll-number {
+        font-size: 0.7em;
+    }
+    .student-name {
+        font-size: 1.3em;
+    }
+    .student-course, .student-roll-no {
+        font-size: 0.9em;
+    }
+    .download-buttons button {
+        padding: 10px 15px;
+        font-size: 0.85em;
+    }
+}

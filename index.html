@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College ID Card Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="input-form-section">
+            <div class="form-header">
+                <h2>Generate Your ID Card</h2>
+                <p>Fill in the details below to see a live preview of your ID card.</p>
+            </div>
+            <form id="id-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="E.g., SELVAVINAYAGAM.A" required>
+                </div>
+                <div class="form-group">
+                    <label for="roll-number">Roll Number</label>
+                    <input type="text" id="roll-number" placeholder="E.g., 22CS3144" required>
+                </div>
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <input type="text" id="course" placeholder="E.g., B.E - CSE" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="text" id="dob" placeholder="E.g., 27.04.2004" required>
+                </div>
+                <div class="form-group">
+                    <label for="blood-group">Blood Group</label>
+                    <input type="text" id="blood-group" placeholder="E.g., B+" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address & Phone</label>
+                    <textarea id="address" rows="4" placeholder="E.g., KARUDAYAMPALAYAM PO... &#10;Phone: 9976596922"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="photo">Upload Photo</label>
+                    <input type="file" id="photo" accept="image/*" required>
+                </div>
+                
+                <button type="button" id="generate-btn"><i class="fas fa-sync-alt"></i> Preview ID Card</button>
+            </form>
+        </div>
+
+        <div class="id-card-preview-section">
+            <div class="id-card" id="id-card-template">
+                <div class="card-header">
+                    <img src="VSB-Karur1.png" alt="College Logo" class="card-college-logo">
+                    <div class="card-header-text">
+                        <p class="card-college-name">V.S.B ENGINEERING COLLEGE</p>
+                        <p class="card-college-subtext">Approved by AICTE, New Delhi and Affiliated to Anna University, Chennai<br>NBA Accredited Courses, NAAC Accredited & ISO Certified Institution<br>KARUDAYAMPALAYAM PO, KARUR-63811<br> PHONE 8809756993,8345234568,9456238978</p>
+                    </div>
+                    <img src="ISO.png" alt="ISO Certified" class="card-iso-logo">
+                </div>
+
+                <div class="identity-ribbon">IDENTITY CARD 2022 - 2026</div>
+
+                <div class="card-main-content">
+                    <div class="card-dob-blood">
+                        <p class="label">D.O.B</p>
+                        <p class="value" id="card-dob-display">27.04.2004</p>
+                        <div class="blood-group-display">
+                            <span class="blood-icon"></span>
+                            <span id="card-blood-group-display">B+</span>
+                        </div>
+                    </div>
+                    <div class="card-photo-container">
+                        <img src="" alt="Student Photo" class="student-photo" id="card-student-photo">
+                    </div>
+                    <div class="card-barcode-section">
+                        <div class="barcode-area" id="barcode-placeholder"></div>
+                        <p class="barcode-roll-number" id="card-barcode-roll-number">22CS3144</p>
+                    </div>
+                </div>
+
+                <div class="card-student-details">
+                    <p class="student-name" id="card-display-name">SELVAVINAYAGAM.A</p>
+                    <p class="student-course" id="card-display-course">B.E - CSE</p>
+                    <p class="student-roll-no" id="card-display-roll-number">Roll No: 22CS3144</p>
+                </div>
+
+                <div class="card-bottom-content">
+                    <div class="card-address-section">
+                        <img src="s.jpg" alt="College Building" class="college-building-photo">
+                        <p id="card-address-display">
+                            KAMALAI PEERKALAIKADU,<br>
+                            KARAIKUDI TALUK,<br>
+                            SIVAGANGAI DISTRICT,<br>
+                            PHONE: 9976596922
+                        </p>
+                    </div>
+                    <div class="card-campus-photo">
+                        <img src="clg.webp" alt="College Campus" class="campus-photo-thumbnail">
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-links">
+                        <p><a href="https://www.antiragging.in" target="_blank">Anti Ragging Website: www.antiragging.in</a></p>
+                        <p>Toll Free Complaint No: (1800 180 5522)</p>
+                        <p><a href="https://www.vsbec.com" target="_blank">www.VSBEC.COM</a></p>
+                    </div>
+                    <div class="principal-signature-section">
+                        <img src="k.png" alt="Principal Signature" class="principal-signature" id="card-principal-signature">
+                        <p>PRINCIPAL</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="download-buttons">
+                <button id="download-png-btn"><i class="fas fa-file-image"></i> Download PNG</button>
+                <button id="download-pdf-btn"><i class="fas fa-file-pdf"></i> Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
